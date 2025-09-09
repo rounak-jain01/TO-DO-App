@@ -1,0 +1,204 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #1a1a1a; /* Deeper, calmer dark background */
+    color: #e0e0e0; /* Light text */
+    display: flex;
+    justify-content: center;
+    align-items: center; /* Center the container vertically */
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.maindiv {
+    background: #242424; /* Softer card background */
+    border-radius: 20px; /* Softer corners */
+    padding: 30px 40px;
+    width: 100%;
+    max-width: 550px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5); /* More diffused shadow */
+    border: 1px solid #3a3a3a;
+}
+
+.head h1 {
+    text-align: center;
+    font-weight: 600; /* Slightly lighter font weight */
+    margin-bottom: 30px;
+    color: #f5f5f5;
+    font-size: 2.2rem; /* Refined title size */
+}
+
+.inp {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.inp input[type="text"] {
+    flex-grow: 1;
+    padding: 16px;
+    border: 1px solid #4a4a4a;
+    border-radius: 12px; /* Softer radius */
+    background: #2f2f2f;
+    color: #e0e0e0;
+    font-size: 16px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.inp input[type="text"]::placeholder {
+    color: #888888;
+}
+
+.inp input[type="text"]:focus {
+    background: #333;
+    border-color: #4db6ac; /* Muted teal accent */
+    box-shadow: 0 0 0 4px rgba(77, 182, 172, 0.2); /* Softer glow */
+}
+
+.inp button {
+    padding: 16px 25px;
+    border: none;
+    border-radius: 12px;
+    background-color: #4db6ac; /* Muted teal accent */
+    color: #fff;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex-shrink: 0; /* Prevent button from shrinking */
+}
+
+.inp button:hover {
+    background-color: #26a69a; /* Darker teal on hover */
+    transform: none; /* Calmer hover effect */
+    box-shadow: 0 6px 15px rgba(77, 182, 172, 0.25);
+}
+
+.todo-list {
+    list-style: none;
+    max-height: 40vh; /* Add scroll for long lists */
+    overflow-y: auto;
+    padding-right: 15px; /* Space for scrollbar */
+}
+
+/* Custom scrollbar for the list */
+.todo-list::-webkit-scrollbar {
+    width: 8px;
+}
+.todo-list::-webkit-scrollbar-track {
+    background: #2f2f2f;
+    border-radius: 4px;
+}
+.todo-list::-webkit-scrollbar-thumb {
+    background: #4a4a4a;
+    border-radius: 4px;
+}
+.todo-list::-webkit-scrollbar-thumb:hover {
+    background: #5a5a5a;
+}
+
+.todo-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: transparent;
+    padding: 16px 10px;
+    border-radius: 12px;
+    margin-top: 8px;
+    transition: all 0.3s ease;
+    border-bottom: 1px solid #3a3a3a; /* Use bottom border for separation */
+}
+
+.todo-item:hover {
+    background: #2f2f2f; /* Subtle background on hover */
+}
+
+.todo-item:first-child {
+    margin-top: 0;
+}
+
+.todo-item:last-child {
+    border-bottom: none;
+}
+
+.todo-item label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    flex-grow: 1;
+    color: #e0e0e0;
+    font-size: 1.05rem;
+}
+
+.todo-item input[type="checkbox"] {
+    margin-right: 15px;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    background: transparent;
+    border: 2px solid #5a5a5a;
+    border-radius: 50%; /* Circular checkbox for modern look */
+    position: relative;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.todo-item input[type="checkbox"]:hover {
+    border-color: #4db6ac;
+}
+
+.todo-item input[type="checkbox"]:checked {
+    background: #4db6ac;
+    border-color: #4db6ac;
+}
+
+.todo-item input[type="checkbox"]:checked::after {
+    content: '✔';
+    font-size: 14px;
+    font-weight: bold;
+    color: #fff;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.completed span { /* Target the span inside the label */
+    text-decoration: line-through;
+    color: #888888;
+    opacity: 0.7;
+    transition: color 0.3s ease;
+}
+
+.delete-btn {
+    background: transparent;
+    border: none;
+    color: #888888;
+    font-size: 22px;
+    cursor: pointer;
+    padding: 0 5px;
+    margin-left: 15px;
+    transition: all 0.3s ease;
+    line-height: 1;
+    opacity: 0; /* Hide by default */
+    transform: scale(0.9);
+}
+
+.todo-item:hover .delete-btn {
+    opacity: 1; /* Show on hover */
+    transform: scale(1);
+    color: #e57373; /* Softer red */
+}
+
+.delete-btn:hover {
+    color: #ef5350; /* Brighter red on hover */
+    transform: scale(1.1); /* More subtle scale */
+}
